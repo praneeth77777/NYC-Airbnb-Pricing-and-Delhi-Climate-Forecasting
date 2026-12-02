@@ -1,0 +1,9 @@
+date,column,value,action
+2016-03-28,meanpressure,7679.333333333333,set missing; predictor forward fill only
+2016-08-02,meanpressure,310.4375,set missing; predictor forward fill only
+2016-08-14,meanpressure,633.9,set missing; predictor forward fill only
+2016-08-16,meanpressure,-3.0416666666666665,set missing; predictor forward fill only
+2016-09-24,meanpressure,1352.6153846153843,set missing; predictor forward fill only
+2016-11-17,meanpressure,1350.2962962962963,set missing; predictor forward fill only
+2016-11-28,meanpressure,12.045454545454543,set missing; predictor forward fill only
+2017-01-01,meanpressure,59.0,set missing; predictor forward fill only

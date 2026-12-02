@@ -1,0 +1,10 @@
+00:00 Forecast tomorrow using yesterday
+00:39 Preserve chronological boundaries
+01:25 Completeness is not validity
+02:18 Screen sensors and keep the ledger
+03:01 Shift before computing rolling values
+03:46 Fit only on the historical training period
+04:29 Weather regimes and anomaly ablation
+05:15 Give naive forecasts a fair comparison
+06:04 Read the rolling-origin check
+06:48 Explain the final forecast honestly

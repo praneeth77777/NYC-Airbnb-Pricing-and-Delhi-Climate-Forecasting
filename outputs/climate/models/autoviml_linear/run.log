@@ -1,0 +1,103 @@
+##############  D A T A   S E T  A N A L Y S I S  #######################
+Training Set Shape = (1059, 17)
+    Training Set Memory Usage = 0.14 MB
+Test Set Shape = (480, 16)
+    Test Set Memory Usage = 0.06 MB
+Single_Label Target: ['response_value']
+
+################ Regression VISUALIZATION Started #####################
+No shuffling of data set before training...
+    Using RandomizedSearchCV for Hyper Parameter Tuning. This is 3X faster than GridSearchCV...
+#######################################################################################
+######################## C L A S S I F Y I N G  V A R I A B L E S  ####################
+#######################################################################################
+Classifying variables in data set...
+    16 Predictors classified...
+    No variables removed since no ID or low-information variables found in data set
+##############################################################################
+######     D A T A    P R E P A R A T I O N   AND C L E A N I N G     ########
+##############################################################################
+No Missing Values in train data set
+    Test data has no missing values. Continuing...
+    Completed Label Encoding and Filling of Missing Values for Train and Test Data
+Regression problem: hyperparameters are being optimized for mae
+#######################################################################################
+#####  SULOV:  Searching for Uncorrelated List Of Variables in 16 features ############
+#######################################################################################
+    there are no null values in dataset...
+    Removing (9) highly correlated variables:
+    ['meanpressure_lag1', 'temp_lag2', 'temp_lag3', 'temp_lag7', 'temp_lag14', 'temp_roll3', 'temp_roll7', 'temp_roll14', 'year_cos']
+    Following (7) vars selected: ['humidity_lag1', 'wind_speed_lag1', 'temp_std3', 'temp_std7', 'temp_std14', 'year_sin', 'meantemp_lag1']
+Splitting selected features into float and categorical (integer) variables:
+    (7) float variables ...
+    (0) categorical vars...
+###############################################################################
+#######     F E A T U R E   S E L E C T I O N    BY   X G B O O S T    ########
+###############################################################################
+Current number of predictors = 7 
+    Finding Important Features using Boosted Trees algorithm...
+        using 7 variables...
+        using 5 variables...
+        using 3 variables...
+Found 7 important features
+    Performing limited feature engineering for binning, add_poly and KMeans_Featurizer flags  ...
+    Train CV Split completed with TRAIN rows =  847 , CV rows =  212
+    Binning_Flag set to False or there are no float vars in data set to be binned
+    KMeans_Featurizer set to False or there are no float variables in data
+Performing MinMax scaling of train and validation data
+#################################################################################
+######## Linear    M O D E L   T R A I N I N G   ##########
+#################################################################################
+Rows in Train data set = 847
+  Features in Train data set = 7
+    Rows in held-out data set = 212
+     Handling Imbalanced flag...
+Finding Best Model and Hyper Parameters for Linear model...
+    CPU Count = 9 in this device
+Using Linear Model, Estimated Training time = 0.008 mins
+    Actual training time (in seconds): 8
+###########  Single_Label  M O D E L   R E S U L T S #################
+5-fold Cross Validation rmse Score = 1.6232
+    Best Parameters for Model = {'C': 9.361309329775258, 'epsilon': 0.813308412782129}
+########################################################
+Linear Model Prediction Results on Held Out CV Data Set:
+Regression Plots completed in 0.089 seconds
+    MAE = 1.2534
+    MAPE = 5% (MAPE will be very high when zeros in actuals)
+    RMSE = 1.6803
+    Normalized MAE (as % std dev of Actuals) = 17%
+    Normalized RMSE (% of Std Dev of Actuals) = 23%
+################# E N S E M B L E  M O D E L  ##################
+Time taken = 1 seconds
+Based on trying multiple models, Best type of algorithm for this data set is Bagging_Regressor
+    Displaying results of weighted average ensemble of 5 regressors
+#############################################################################
+Regression Plots completed in 0.019 seconds
+    MAE = 1.2631
+    MAPE = 5% (MAPE will be very high when zeros in actuals)
+    RMSE = 1.6431
+    Normalized MAE (as % std dev of Actuals) = 17%
+    Normalized RMSE (% of Std Dev of Actuals) = 22%
+After multiple models, Ensemble Model Results:
+    RMSE Score = 1.64308
+#############################################################################
+Ensembling Models is better than Single Model for this data set.
+    Time taken for this Target (in seconds) = 9
+    Binning_Flag set to False or there are no float vars in data set to be binned
+Performing MinMax scaling of train and test data...
+###########################################################################
+#####   F I N A L I Z I N G   M O D E L   O N    F U L L   T R A I N  #####
+###########################################################################
+     Actual Training time taken in seconds = 0
+Training of models completed. Now starting predictions on test data...
+    Calculating weighted average ensemble of 5 regressors
+Completed Ensemble predictions on held out data
+    Plotting Feature Importances to explain the output of model
+############### P R E D I C T I O N  O N  T E S T   C O M P L E T E D  #################
+    Time taken thus far (in seconds) = 11
+Writing Output files to disk...
+    Saving predictions to ./response_value/response_value_Regression_test_modified.csv
+    Saving predictions to ./response_value/response_value_Regression_submission.csv
+    Saving predictions to ./response_value/response_value_Regression_train_modified.csv
+###############  C O M P L E T E D  ################
+Time Taken in mins = 0.2 for the Entire Process

@@ -1,0 +1,12 @@
+{
+  "original_train": 1462,
+  "original_test": 114,
+  "overlap_policy": "test file takes precedence",
+  "overlap_dates": [
+    "2017-01-01 00:00:00"
+  ],
+  "train": 1081,
+  "validation": 366,
+  "test": 114,
+  "forecast_horizon": "rolling one day ahead"
+}

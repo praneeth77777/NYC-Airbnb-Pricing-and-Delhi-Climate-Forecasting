@@ -1,0 +1,1 @@
+The Sweetviz EDA report has been successfully generated and saved as `agent_eda.html` under the `pipeline_reports` directory. The report provides an exploratory analysis of the target column `meantemp`, including visualizations and statistical summaries to help understand the data's distribution and relationships.

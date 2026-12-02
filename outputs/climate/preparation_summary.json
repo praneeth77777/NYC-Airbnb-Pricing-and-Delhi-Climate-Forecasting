@@ -1,0 +1,22 @@
+{
+  "selected_features": [
+    "meantemp_lag1",
+    "humidity_lag1",
+    "wind_speed_lag1",
+    "meanpressure_lag1",
+    "temp_lag2",
+    "temp_lag3",
+    "temp_lag7",
+    "temp_lag14",
+    "temp_roll3",
+    "temp_std3",
+    "temp_roll7",
+    "temp_std7",
+    "temp_roll14",
+    "temp_std14",
+    "year_sin",
+    "year_cos"
+  ],
+  "future_mutation_check": "passed",
+  "all_features_use_past_weather": true
+}

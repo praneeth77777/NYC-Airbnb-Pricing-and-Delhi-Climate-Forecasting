@@ -1,0 +1,121 @@
+feature,F_score,selected
+room_type_Entire home/apt,18306.548621533133,True
+room_type_Private room,13841.215451129168,True
+neighbourhood_group_Manhattan,3931.431777721054,True
+longitude,3449.646395905643,True
+neighbourhood_group_Brooklyn,1080.1058734004932,True
+neighbourhood_group_Queens,1045.9839309146937,True
+room_type_Shared room,960.3095669471959,True
+neighbourhood_Midtown,876.5563569485811,True
+neighbourhood_Bushwick,679.1209853296479,True
+neighbourhood_Chelsea,409.84474885789615,True
+neighbourhood_West Village,373.6127102119938,True
+neighbourhood_Bedford-Stuyvesant,362.90456148992314,True
+neighbourhood_Financial District,355.0921105967081,True
+neighbourhood_Hell's Kitchen,340.28254721061825,True
+neighbourhood_group_Bronx,286.9140499757506,True
+neighbourhood_Tribeca,238.56582187906383,True
+neighbourhood_infrequent_sklearn,233.51178384245415,True
+availability_365,231.83027424853827,True
+name_length,231.06512716445886,True
+neighbourhood_Upper West Side,215.86993495275863,True
+neighbourhood_SoHo,203.12629266092742,True
+neighbourhood_Upper East Side,195.46828699106393,True
+neighbourhood_East Village,192.15924251626726,True
+has_reviews,188.68140979225788,True
+review_date_missing,188.68140979225782,False
+missingindicator_days_since_review,188.68140979225782,False
+neighbourhood_Murray Hill,187.283523129882,False
+latitude,179.4040340114975,False
+neighbourhood_Washington Heights,154.6731273956357,False
+neighbourhood_Greenwich Village,152.55363779807456,False
+neighbourhood_Ridgewood,130.4065922114524,False
+neighbourhood_Flatbush,119.71850945754511,False
+neighbourhood_Theater District,118.96497260332482,False
+neighbourhood_Flushing,111.04037582753693,False
+log1p_number_of_reviews,105.00999877982113,False
+neighbourhood_Harlem,101.55881028915573,False
+neighbourhood_Borough Park,97.5119317603862,False
+neighbourhood_Crown Heights,94.73942736112306,False
+neighbourhood_group_Staten Island,92.4497260930632,False
+neighbourhood_Gramercy,92.08802236620136,False
+neighbourhood_Woodside,89.55139202003586,False
+reviews_per_month,89.19928593305607,False
+neighbourhood_East Flatbush,86.42110364843913,False
+neighbourhood_Elmhurst,83.33890669448301,False
+neighbourhood_Sunnyside,82.98321285332568,False
+neighbourhood_Flatiron District,77.06694842443166,False
+neighbourhood_Nolita,74.70426486116935,False
+neighbourhood_Jackson Heights,71.6283539422902,False
+log1p_minimum_nights,69.54338929351532,False
+neighbourhood_East Elmhurst,69.34782257757283,False
+neighbourhood_Astoria,66.28171800320702,False
+neighbourhood_NoHo,65.33956136412938,False
+neighbourhood_Woodhaven,63.67539410134586,False
+neighbourhood_Kips Bay,62.93581341917219,False
+neighbourhood_East New York,60.67457953227851,False
+log1p_calculated_host_listings_count,56.452712562756744,False
+neighbourhood_Inwood,54.55415582613375,False
+neighbourhood_Sunset Park,49.404348543426515,False
+neighbourhood_Jamaica,47.234086275274585,False
+neighbourhood_Corona,46.691965839830644,False
+neighbourhood_Gravesend,46.55667385388118,False
+neighbourhood_Cypress Hills,44.06389809673002,False
+neighbourhood_Prospect-Lefferts Gardens,43.20966930302482,False
+neighbourhood_Battery Park City,38.2436407837014,False
+neighbourhood_Sheepshead Bay,38.0771628430365,False
+neighbourhood_Park Slope,35.03951584633309,False
+neighbourhood_Rego Park,34.91791908043398,False
+neighbourhood_Lower East Side,34.735962120025434,False
+neighbourhood_Brooklyn Heights,30.137643267807853,False
+neighbourhood_Ditmars Steinway,29.811156122105285,False
+neighbourhood_Fordham,26.30022375677874,False
+neighbourhood_Cobble Hill,25.172140334911333,False
+neighbourhood_Maspeth,24.079427224800774,False
+neighbourhood_Bensonhurst,23.163666368849608,False
+neighbourhood_Ozone Park,22.25363121048577,False
+neighbourhood_Rosedale,21.67415890519118,False
+neighbourhood_Kensington,21.539454224151626,False
+neighbourhood_Longwood,20.662302517465424,False
+neighbourhood_Kingsbridge,19.857622050054392,False
+neighbourhood_Brownsville,19.624419961172425,False
+neighbourhood_Glendale,18.271452040226766,False
+neighbourhood_Midwood,17.458284465474748,False
+neighbourhood_Little Italy,17.337501123653407,False
+neighbourhood_Carroll Gardens,16.603625567491672,False
+neighbourhood_Richmond Hill,15.43580556128975,False
+neighbourhood_Springfield Gardens,14.905399663067536,False
+neighbourhood_Civic Center,14.699695568468341,False
+neighbourhood_Port Morris,14.650663351493243,False
+neighbourhood_Boerum Hill,14.317728460135871,False
+neighbourhood_Wakefield,13.184352051195315,False
+neighbourhood_Canarsie,13.15707656802319,False
+neighbourhood_Mott Haven,12.508693204732683,False
+neighbourhood_Queens Village,12.222411445734878,False
+days_since_review,12.049531053136457,False
+neighbourhood_Arverne,11.334184762409661,False
+neighbourhood_Concourse,10.345421438344145,False
+neighbourhood_Fort Hamilton,9.839526393227793,False
+neighbourhood_East Harlem,9.289253984883107,False
+neighbourhood_St. Albans,9.147539070965742,False
+neighbourhood_Roosevelt Island,9.05456189191007,False
+neighbourhood_Chinatown,8.699740029757658,False
+neighbourhood_Bay Ridge,8.234272616197037,False
+neighbourhood_Brighton Beach,7.010380292494198,False
+neighbourhood_Forest Hills,6.776362505728601,False
+neighbourhood_Clinton Hill,6.750735005803122,False
+neighbourhood_Morningside Heights,6.4251972686784145,False
+neighbourhood_Prospect Heights,5.68768647914357,False
+neighbourhood_South Slope,5.369854839754212,False
+neighbourhood_Gowanus,5.111910022049995,False
+neighbourhood_Flatlands,4.316182557704691,False
+neighbourhood_Fort Greene,2.9916060583489936,False
+neighbourhood_Williamsburg,2.422465324261148,False
+neighbourhood_Downtown Brooklyn,2.266902767676451,False
+neighbourhood_Windsor Terrace,1.3803590942225101,False
+name_missing,0.4260944053384918,False
+neighbourhood_Rockaway Beach,0.33541372136406505,False
+neighbourhood_Long Island City,0.22162288609340974,False
+neighbourhood_Greenpoint,0.09587872466087949,False
+neighbourhood_Two Bridges,0.04467015846744647,False
+neighbourhood_Red Hook,0.010337010748907772,False

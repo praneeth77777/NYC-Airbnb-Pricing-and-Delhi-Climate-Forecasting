@@ -1,0 +1,10 @@
+{
+  "winner": "AutoViML linear",
+  "selected_by": "2016 MAE",
+  "test_metrics": {
+    "MAE": 1.3101249554360503,
+    "RMSE": 1.6903743334170782,
+    "R2": 0.9287363366501207
+  },
+  "forecast_protocol": "one-day-ahead with observed previous days"
+}

@@ -1,0 +1,26 @@
+{
+  "retrieved_utc_date": "2026-12-02",
+  "files": [
+    {
+      "file": "data/raw/AB_NYC_2019.csv",
+      "kaggle_dataset": "dgomonov/new-york-city-airbnb-open-data",
+      "download_endpoint": "https://www.kaggle.com/api/v1/datasets/download/dgomonov/new-york-city-airbnb-open-data",
+      "bytes": 7077973,
+      "sha256": "e420db40ff10fcb40efc1b5b1648ee0b18a48f4e4537155cecc59fe95d18783a"
+    },
+    {
+      "file": "data/raw/DailyDelhiClimateTrain.csv",
+      "kaggle_dataset": "sumanthvrao/daily-climate-time-series-data",
+      "download_endpoint": "https://www.kaggle.com/api/v1/datasets/download/sumanthvrao/daily-climate-time-series-data",
+      "bytes": 78199,
+      "sha256": "436002a3aef6647ae343e440b67b61d04e380bad3c60284e2cdc660d91514977"
+    },
+    {
+      "file": "data/raw/DailyDelhiClimateTest.csv",
+      "kaggle_dataset": "sumanthvrao/daily-climate-time-series-data",
+      "download_endpoint": "https://www.kaggle.com/api/v1/datasets/download/sumanthvrao/daily-climate-time-series-data",
+      "bytes": 7100,
+      "sha256": "76ab2829fd7577c98d8b41c296a4fe4552d88d45538e663c856d16bd1b07bdbe"
+    }
+  ]
+}

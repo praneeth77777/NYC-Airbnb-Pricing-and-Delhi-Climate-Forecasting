@@ -1,0 +1,13 @@
+{
+  "status": "executed",
+  "returned_features": [
+    "meantemp_lag1",
+    "year_sin",
+    "temp_std7",
+    "wind_speed_lag1",
+    "temp_std14",
+    "temp_std3",
+    "humidity_lag1"
+  ],
+  "model_class": "RandomForestRegressor"
+}

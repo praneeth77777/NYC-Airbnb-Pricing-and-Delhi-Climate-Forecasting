@@ -1,0 +1,38 @@
+{
+  "selected_on": "lowest validation MAE",
+  "winner": "Histogram boosting",
+  "selected_features": [
+    "longitude",
+    "availability_365",
+    "name_length",
+    "has_reviews",
+    "neighbourhood_Bedford-Stuyvesant",
+    "neighbourhood_Bushwick",
+    "neighbourhood_Chelsea",
+    "neighbourhood_East Village",
+    "neighbourhood_Financial District",
+    "neighbourhood_Hell's Kitchen",
+    "neighbourhood_Midtown",
+    "neighbourhood_SoHo",
+    "neighbourhood_Tribeca",
+    "neighbourhood_Upper East Side",
+    "neighbourhood_Upper West Side",
+    "neighbourhood_West Village",
+    "neighbourhood_infrequent_sklearn",
+    "neighbourhood_group_Bronx",
+    "neighbourhood_group_Brooklyn",
+    "neighbourhood_group_Manhattan",
+    "neighbourhood_group_Queens",
+    "room_type_Entire home/apt",
+    "room_type_Private room",
+    "room_type_Shared room"
+  ],
+  "test_metrics": {
+    "MAE": 68.2417689168894,
+    "RMSE": 235.16575400641383,
+    "R2": 0.11356424453182756
+  },
+  "train_rows": 4000,
+  "validation_rows": 2000,
+  "test_rows": 2000
+}

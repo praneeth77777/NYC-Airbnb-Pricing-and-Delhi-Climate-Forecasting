@@ -1,0 +1,21 @@
+{
+  "selected_on": "lowest validation MAE",
+  "winner": "AutoViML linear",
+  "selected_features": [
+    "meantemp_lag1",
+    "year_sin",
+    "temp_std7",
+    "wind_speed_lag1",
+    "temp_std14",
+    "temp_std3",
+    "humidity_lag1"
+  ],
+  "test_metrics": {
+    "MAE": 1.3101249554360503,
+    "RMSE": 1.6903743334170782,
+    "R2": 0.9287363366501207
+  },
+  "train_rows": 1059,
+  "validation_rows": 366,
+  "test_rows": 114
+}

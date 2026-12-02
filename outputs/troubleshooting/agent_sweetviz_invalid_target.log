@@ -1,0 +1,120 @@
+langchain-openai injected a custom httpx transport to apply `http_socket_options`, which disables httpx's proxy auto-detection (HTTP_PROXY, HTTPS_PROXY, ALL_PROXY, http_proxy, https_proxy, all_proxy set in environment). Set `LANGCHAIN_OPENAI_TCP_KEEPALIVE=0` or pass `http_socket_options=()` to restore default proxy behavior, or supply `openai_proxy` / your own `http_client` / `http_async_client` to take full control.
+airbnb AGENT STEP 1
+---EXPLORATORY DATA ANALYST AGENT----
+    * PREPARE MESSAGES
+    * Tool: explain_data
+    * Tool: describe_dataset
+    * POST-PROCESSING EDA RESULTS
+    * Tool: explain_data
+    * Tool: describe_dataset
+TOOL CALLS ['explain_data', 'describe_dataset']
+airbnb AGENT STEP 2
+/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/ai_data_science_team/tools/eda.py:137: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout()
+---EXPLORATORY DATA ANALYST AGENT----
+    * PREPARE MESSAGES
+    * Tool: visualize_missing
+    * POST-PROCESSING EDA RESULTS
+    * Tool: visualize_missing
+TOOL CALLS ['visualize_missing']
+airbnb AGENT STEP 3
+---EXPLORATORY DATA ANALYST AGENT----
+    * PREPARE MESSAGES
+    * Tool: generate_sweetviz_report
+                                             |          | [  0%]   00:00 -> (? left)[Summarizing dataframe]                      |          | [  0%]   00:00 -> (? left)Feature: Member_Status (TARGET)              |▊         | [  8%]   00:00 -> (00:00 left)Feature: Member_Status (TARGET)              |▊         | [  8%]   00:00 -> (00:00 left)
+Traceback (most recent call last):
+  File "/workspace/scratch/dd6504a03573/cmpe255-data-preparation/run_local_agent.py", line 26, in <module>
+    for dataset in ['airbnb','climate']:run_agent(dataset)
+                                        ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/cmpe255-data-preparation/src/agent_workflow.py", line 51, in run_agent
+    agent.invoke_agent(user_instructions=prompt,data_raw=data,messages=[HumanMessage(content=prompt)])
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/ai_data_science_team/ds_agents/eda_tools_agent.py", line 138, in invoke_agent
+    response = self._compiled_graph.invoke(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/main.py", line 3086, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 210, in tick
+    run_with_retry(
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/main.py", line 3086, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 210, in tick
+    run_with_retry(
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/prebuilt/tool_node.py", line 844, in _func
+    outputs = list(
+              ^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langchain_core/runnables/config.py", line 650, in _wrapped_fn
+    return contexts.pop().run(fn, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/prebuilt/tool_node.py", line 1077, in _run_one
+    return self._execute_tool_sync(tool_request, input_type, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/prebuilt/tool_node.py", line 1037, in _execute_tool_sync
+    content = _handle_tool_error(e, flag=self._handle_tool_errors)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/prebuilt/tool_node.py", line 456, in _handle_tool_error
+    content = flag(e)  # type: ignore [assignment, call-arg]
+              ^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/prebuilt/tool_node.py", line 413, in _default_handle_tool_errors
+    raise e
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langgraph/prebuilt/tool_node.py", line 980, in _execute_tool_sync
+    response = tool.invoke(call_args, config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langchain_core/tools/base.py", line 765, in invoke
+    return self.run(tool_input, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langchain_core/tools/base.py", line 1133, in run
+    raise error_to_raise
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langchain_core/tools/base.py", line 1099, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/langchain_core/tools/structured.py", line 152, in _run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/ai_data_science_team/tools/eda.py", line 357, in generate_sweetviz_report
+    report = sv.analyze(df, target_feat=target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/sweetviz/sv_public.py", line 12, in analyze
+    report = sweetviz.DataframeReport(source, target_feat, None,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/agent_env/lib/python3.12/site-packages/sweetviz/dataframe_report.py", line 194, in __init__
+    raise KeyError(f"Feature '{target_feature_name}' was "
+KeyError: "Feature 'Member_Status' was specified as TARGET, but is NOT FOUND in the dataframe (watch case-sensitivity?)."
+During task with name 'tools' and id '50f436ea-3a13-5693-c8e0-298761551f07'
+During task with name 'react_agent' and id '3dacde64-19bb-3800-856a-c3ea8fab7fe9'

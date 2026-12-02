@@ -1,0 +1,15 @@
+# Python 3.12; keep AutoViML isolated from the agent environment.
+autoviml==0.2.2
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.11.4
+scikit-learn==1.5.2
+imbalanced-learn==0.12.4
+ipython==8.12.3
+setuptools<81
+matplotlib==3.9.4
+nbformat
+nbclient
+nbconvert
+ipykernel
+requests

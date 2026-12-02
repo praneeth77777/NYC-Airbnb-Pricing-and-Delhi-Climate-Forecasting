@@ -1,0 +1,8 @@
+00:00 Use a tool named in the lecture
+00:41 Separate the model from the tools
+01:25 Make the request inspectable
+02:11 Review the first-pass statistics
+02:53 Request missingness visualizations
+03:37 Generate an automated report
+04:20 Repeat the journey for climate
+05:03 Verify, document, and reproduce

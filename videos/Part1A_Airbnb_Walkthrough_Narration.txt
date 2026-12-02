@@ -1,0 +1,51 @@
+SYNTHETIC NARRATION: artifact walkthrough, not a live student recording.
+
+00:00 — Start with the question
+Artifact: notebooks/01_airbnb_preparation.ipynb
+
+This is the tabular half of Part One. The question is whether characteristics of existing Airbnb listings help estimate their advertised nightly prices in the 2019 New York City snapshot. Start at the repository README, open the first notebook, and read the executed outputs. This is a narrated artifact walkthrough with synthetic speech, not a recording of the student operating Colab. The code, tables, and charts come from the real execution. The raw file combines identifiers, names, categories, dates, geographic coordinates, counts, and missing values. An advertised price is not realized revenue. Availability is not occupancy. Those distinctions determine what conclusions the analysis can support.
+
+00:45 — Audit before changing values
+Artifact: outputs/airbnb/raw_schema.csv
+
+The first code snippet audits the data without silently cleaning it. Types tell us which columns need numerical, categorical, or date handling. Missing counts reveal that review information requires interpretation. Unique counts identify possible identifiers and high-cardinality categories. Exact duplicate counts are different from duplicate listing identifiers, so the notebook checks both. The custom automatic profile creates an HTML overview, while the manual analysis asks specific questions using separate charts. A profile report is not an AI agent. Before accepting any cleaning operation, compare the raw audit with the later preparation summary and the saved row-flow ledger. This gives the grader evidence of what actually changed.
+
+01:32 — Keep hosts out of both partitions
+Artifact: notebooks/01_airbnb_preparation.ipynb
+
+The split happens before fitting imputation, scaling, or feature selection. A host may own several listings. A row-wise random split could place the same host in training and test, making the test less independent. Group shuffle splitting holds out complete hosts. A second group split creates validation from the development partition. The notebook asserts that the three host sets do not overlap. Open the split manifest to inspect the source row, host identifier, and partition. The identifier is used for partitioning and is removed from the predictors. Validation chooses among candidates; the test set provides the final assessment for unseen hosts in this historical snapshot.
+
+02:14 — Read the distributions
+Artifact: outputs/airbnb/eda_room_borough.png
+
+Now inspect the training-only visualizations. The raw price distribution has a long right tail, so modeling log one plus price can reduce the influence of very expensive observations during fitting. The final errors are still computed in dollars. Compare room types and borough medians without claiming that these associations are causal. The geographic scatter checks whether coordinates are plausible and whether prices vary spatially. The correlation heatmap is a guide to associations and redundancy, not proof of a causal mechanism. Expensive observations remain in validation and test. Deleting them merely because they are difficult would artificially improve the reported model performance.
+
+02:56 — Engineer meaning, then impute
+Artifact: src/workflows.py — airbnb_features
+
+The feature function removes listing and host identifiers and host names. It converts listing text into length and missingness features rather than feeding unrestricted names into the model. It parses the last review and uses a fixed 2019 reference date, so rerunning the notebook next year does not change historical recency. A missing review rate is filled with zero only when the original review count explicitly says there were no reviews. Other missing numerical values use training medians. Skewed count features receive log transforms. These decisions preserve meaning: unknown information, no reviews, and a genuine zero are not automatically the same situation.
+
+03:39 — Fit transformations on training
+Artifact: src/workflows.py — fit_transformer
+
+The column transformer learns numerical medians, scaling statistics, categorical modes, and category vocabulary from training only. Validation and test use transform, not fit-transform. Rare training categories are pooled, and unseen categories are tolerated. The notebook removes constant columns and applies a training-only F-test filter to select at most twenty-four predictors. This filter evaluates individual linear associations, so it can miss nonlinear interactions. AutoViML performs additional reduction inside its own runs. The preparation summary and prepared feature CSV files let a reviewer inspect the result. Do not present the encoder or selected estimator alone as a complete deployment pipeline; the original feature transformations must also be applied consistently.
+
+04:30 — Cluster and inspect anomalies
+Artifact: src/workflows.py — cluster_and_anomalies
+
+K-means compares two through six clusters using the same reproducible silhouette sample. Open the cluster profiles and geographic plot to interpret what the groups represent. Labels are arbitrary; cluster zero does not have an inherent business meaning. Isolation Forest flags two percent of training examples from predictor patterns. Two percent is a chosen assumption, not a measured fraud rate. DBSCAN provides a density-based diagnostic on a fixed sample; its noise rate depends strongly on scale, dimension, and the neighborhood radius. None of these methods proves that a listing is invalid. The important next step is to test whether excluding flagged training rows helps validation performance.
+
+05:14 — Make removal earn its place
+Artifact: outputs/airbnb/anomaly_ablation.csv
+
+The anomaly ablation keeps the estimator and validation set fixed while changing the training-row policy. Compare the two MAE values in the saved table. Statistical exclusion is selected only if validation improves. Domain-invalid records, such as nonpositive price labels, are already quarantined using explicit rules. Those rules are distinct from an unsupervised anomaly score. The evaluation partitions keep all domain-valid observations, including unusual and expensive listings. This is an example of why data preparation should be evaluated rather than treated as a checklist. A clean-looking dataset is not automatically a better training dataset, and removing hard cases from the test set is not a legitimate improvement.
+
+06:00 — Run actual AutoViML families
+Artifact: src/workflows.py — model_comparison
+
+The modeling cell compares a median baseline, three manual estimators, and three real AutoViML families. The flags request linear, bagging, and CatBoost workflows. Inspect the actual returned estimator class in each execution JSON because AutoViML can apply its own heuristics. Each run uses randomized search and automatic feature reduction. Only predictor columns are sent for the external evaluation rows. Training targets are assigned positionally after resetting the index, with an assertion that no labels became missing. The demonstration uses a documented sample of four thousand training rows and up to two thousand rows per evaluation partition. The sample manifest makes those choices reproducible.
+
+06:46 — Choose on validation, report test
+Artifact: outputs/airbnb/models/model_comparison.csv
+
+Finish by opening the comparison table and the final notebook interpretation. The winner is selected using validation MAE in dollars, not by searching for the best test result. MAE expresses a typical absolute dollar error, RMSE emphasizes large misses, and R-squared compares squared error with predicting the test mean. The residual plot reveals where performance is weak, especially at the expensive end. A log-target model can systematically underpredict luxury prices, and exponentiating its output is not an unbiased mean-price estimate. This is a historical existing-listing exercise. It does not establish current pricing accuracy or readiness for real-world use. The final README points directly to these artifacts.

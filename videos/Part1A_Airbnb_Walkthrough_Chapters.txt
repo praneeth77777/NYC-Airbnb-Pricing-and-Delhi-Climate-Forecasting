@@ -1,0 +1,10 @@
+00:00 Start with the question
+00:45 Audit before changing values
+01:32 Keep hosts out of both partitions
+02:14 Read the distributions
+02:56 Engineer meaning, then impute
+03:39 Fit transformations on training
+04:30 Cluster and inspect anomalies
+05:14 Make removal earn its place
+06:00 Run actual AutoViML families
+06:46 Choose on validation, report test

@@ -1,0 +1,9 @@
+{
+  "kmeans_k": 2,
+  "isolation_forest_training_removed": 22,
+  "contamination": 0.02,
+  "dbscan_sample_size": 1081,
+  "dbscan_noise_fraction": 0.29509713228492135,
+  "dbscan_clusters": 2,
+  "note": "DBSCAN eps=1.5 on standardized selected features; sensitivity depends on dimension."
+}

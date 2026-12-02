@@ -1,0 +1,1 @@
+The Sweetviz EDA report has been successfully generated and saved as `agent_eda.html` under the `pipeline_reports` directory. The report provides an exploratory analysis of the dataset, focusing on the `price` target column, including visualizations and statistical summaries.

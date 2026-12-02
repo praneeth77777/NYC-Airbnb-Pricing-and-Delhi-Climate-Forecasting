@@ -1,0 +1,164 @@
+##############  D A T A   S E T  A N A L Y S I S  #######################
+Training Set Shape = (4000, 25)
+    Training Set Memory Usage = 0.76 MB
+Test Set Shape = (4000, 24)
+    Test Set Memory Usage = 0.73 MB
+Single_Label Target: ['response_value']
+
+################ Regression VISUALIZATION Started #####################
+No shuffling of data set before training...
+    Using RandomizedSearchCV for Hyper Parameter Tuning. This is 3X faster than GridSearchCV...
+#######################################################################################
+######################## C L A S S I F Y I N G  V A R I A B L E S  ####################
+#######################################################################################
+Classifying variables in data set...
+    24 Predictors classified...
+    No variables removed since no ID or low-information variables found in data set
+##############################################################################
+######     D A T A    P R E P A R A T I O N   AND C L E A N I N G     ########
+##############################################################################
+No Missing Values in train data set
+    Test data has no missing values. Continuing...
+    Completed Label Encoding and Filling of Missing Values for Train and Test Data
+Regression problem: hyperparameters are being optimized for mae
+#######################################################################################
+#####  SULOV:  Searching for Uncorrelated List Of Variables in 3 features ############
+#######################################################################################
+    there are no null values in dataset...
+Splitting selected features into float and categorical (integer) variables:
+    (3) float variables ...
+    (21) categorical vars...
+###############################################################################
+#######     F E A T U R E   S E L E C T I O N    BY   X G B O O S T    ########
+###############################################################################
+Current number of predictors = 24 
+    Finding Important Features using Boosted Trees algorithm...
+        using 24 variables...
+        using 19 variables...
+        using 14 variables...
+        using 9 variables...
+        using 4 variables...
+Found 17 important features
+    Performing limited feature engineering for binning, add_poly and KMeans_Featurizer flags  ...
+    Train CV Split completed with TRAIN rows =  3200 , CV rows =  800
+    Binning_Flag set to False or there are no float vars in data set to be binned
+    KMeans_Featurizer set to False or there are no float variables in data
+Performing MinMax scaling of train and validation data
+#################################################################################
+######## XGBoost    M O D E L   T R A I N I N G   ##########
+#################################################################################
+Rows in Train data set = 3200
+  Features in Train data set = 17
+    Rows in held-out data set = 800
+     Handling Imbalanced flag...
+Finding Best Model and Hyper Parameters for XGBoost model...
+    CPU Count = 9 in this device
+Using XGBoost Model, Estimated Training time = 0.121 mins
+Training regular model first time is erroring due to 
+All the 225 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+73 fits failed with the following error:
+Traceback (most recent call last):
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [02:36:16] ../src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x257c33) [0x7fd0f5e57c33]
+  [bt] (1) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x263df5) [0x7fd0f5e63df5]
+  [bt] (2) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x40fe3a) [0x7fd0f600fe3a]
+  [bt] (3) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x417f42) [0x7fd0f6017f42]
+  [bt] (4) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2ace51) [0x7fd0f5eace51]
+  [bt] (5) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2ae9e5) [0x7fd0f5eae9e5]
+  [bt] (6) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2e0501) [0x7fd0f5ee0501]
+  [bt] (7) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(XGBoosterUpdateOneIter+0x70) [0x7fd0f5d3c5a0]
+  [bt] (8) /workspace/scratch/dd6504a03573/eda_env/bin/python() [0xd74052]
+
+
+
+--------------------------------------------------------------------------------
+75 fits failed with the following error:
+Traceback (most recent call last):
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [02:36:16] ../src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x257c33) [0x7f5d88c57c33]
+  [bt] (1) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x263df5) [0x7f5d88c63df5]
+  [bt] (2) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x40fe3a) [0x7f5d88e0fe3a]
+  [bt] (3) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x417f42) [0x7f5d88e17f42]
+  [bt] (4) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2ace51) [0x7f5d88cace51]
+  [bt] (5) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2ae9e5) [0x7f5d88cae9e5]
+  [bt] (6) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2e0501) [0x7f5d88ce0501]
+  [bt] (7) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(XGBoosterUpdateOneIter+0x70) [0x7f5d88b3c5a0]
+  [bt] (8) /workspace/scratch/dd6504a03573/eda_env/bin/python() [0xd74052]
+
+
+
+--------------------------------------------------------------------------------
+77 fits failed with the following error:
+Traceback (most recent call last):
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [02:36:16] ../src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x257c33) [0x7f043f457c33]
+  [bt] (1) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x263df5) [0x7f043f463df5]
+  [bt] (2) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x40fe3a) [0x7f043f60fe3a]
+  [bt] (3) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x417f42) [0x7f043f617f42]
+  [bt] (4) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2ace51) [0x7f043f4ace51]
+  [bt] (5) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2ae9e5) [0x7f043f4ae9e5]
+  [bt] (6) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x2e0501) [0x7f043f4e0501]
+  [bt] (7) /workspace/scratch/dd6504a03573/eda_env/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(XGBoosterUpdateOneIter+0x70) [0x7f043f33c5a0]
+  [bt] (8) /workspace/scratch/dd6504a03573/eda_env/bin/python() [0xd74052]
+
+
+

@@ -1,0 +1,6 @@
+{
+"meta":{"test_sets":[],"test_metrics":[],"learn_metrics":[{"best_value":"Min","name":"RMSE"}],"launch_mode":"Train","parameters":"","iteration_count":242,"learn_sets":["learn"],"name":"experiment"},
+"iterations":[
+{"learn":[0.6891003384],"iteration":0,"passed_time":0.0008500081797,"remaining_time":0.2048519713},
+{"learn":[0.4895703438],"iteration":241,"passed_time":0.1244273062,"remaining_time":0}
+]}

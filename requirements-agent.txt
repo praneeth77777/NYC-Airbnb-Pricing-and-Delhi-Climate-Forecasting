@@ -1,0 +1,14 @@
+# Use a separate Python 3.12 environment from AutoViML.
+ai-data-science-team==0.0.0.9017
+langchain-openai
+langchain-ollama
+numpy==1.26.4
+pandas>=2.2,<3
+scipy==1.15.3
+missingno
+sweetviz
+matplotlib<3.11
+nbformat
+nbconvert
+ipykernel
+requests

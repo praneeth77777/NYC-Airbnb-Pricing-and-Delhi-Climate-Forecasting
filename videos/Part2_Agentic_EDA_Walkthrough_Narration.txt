@@ -1,0 +1,41 @@
+SYNTHETIC NARRATION: artifact walkthrough, not a live student recording.
+
+00:00 — Use a tool named in the lecture
+Artifact: notebooks/03_agentic_eda.ipynb
+
+Part Two uses AI Data Science Team, which is listed in the professor's Data Preparation slides. Open the third notebook and the agent setup guide. Unlike the manual Part One workflow, this experiment delegates the first-pass exploratory analysis to a real tool-calling EDA agent. The library runs a graph in which a language model chooses a tool, receives its output, and responds. This video is a synthetic narrated walkthrough of the actual saved code and evidence. The notebook's default path replays recorded inference artifacts. It explicitly says replay, so displaying an old answer is never misrepresented as a new language-model call.
+
+00:41 — Separate the model from the tools
+Artifact: src/agent_workflow.py
+
+A local Qwen3 language model supplies the decisions and interpretation. Llama dot C P P exposes a compatible chat and tool-call interface on a local port. The value local-only is a dummy credential for that local server, not a paid provider key. The EDA tools run Python computations against the dataset injected into graph state. This separates language generation from numerical calculation. The environment is distinct from AutoViML because their dependency requirements differ. The setup guide explains how to download model assets outside the repository, start inference, and reproduce the run. The saved model metadata identifies the quantization and runtime used for this experiment.
+
+01:25 — Make the request inspectable
+Artifact: outputs/agent/airbnb/step_1_trace.json
+
+The first natural-language request asks for a schema and statistical overview, and specifically instructs the agent to use explain-data and describe-dataset. Constraining a task is still agentic tool use: the model must produce valid tool calls, interpret their observations, and finish its answer. It is not a claim of unrestricted autonomous discovery. The exact prompt is saved, together with dataset shape, tool names, elapsed time, and all original messages. Open the trace JSON and identify the user request, assistant tool-call arguments, tool message, and final assistant response. This evidence distinguishes a real execution from a hand-written report that merely claims an agent was involved.
+
+02:11 — Review the first-pass statistics
+Artifact: outputs/agent/airbnb/step_1_answer.md
+
+The Airbnb run uses the same training partition as Part One, with listing and host identifiers and names removed. This avoids analyzing held-out test labels and avoids sending direct person identifiers into the agent workflow. Read the final answer alongside the numerical tool observations. Check every price, missingness count, and row count before accepting it. A fluent statement is not evidence by itself. The notebook abbreviates long observations only for display; the full original response remains in the trace file. The independent fact-check table provides a small set of explicit checks after the agent finishes and does not rewrite its original answer.
+
+02:53 — Request missingness visualizations
+Artifact: outputs/agent/airbnb/step_2_trace.json
+
+The second request asks the agent to invoke the missingness visualization tool once, using five hundred rows. The tool produces figures as artifacts, and the workflow exports those figures to PNG for direct inspection. The sample restriction matters: a small visualization is not proof of the exact full-dataset missing percentage. Use the full summary for counts. Missing review dates and review rates may reflect no reviews rather than a sensor failure or arbitrary corruption. The agent can highlight that pattern, but the final imputation policy still requires a domain decision. Part One explicitly distinguishes a justified zero from a generally unknown numerical value.
+
+03:37 — Generate an automated report
+Artifact: outputs/agent/airbnb/step_3_trace.json
+
+The third request asks for a Sweetviz report through the agent's report-generation tool. Open the saved HTML report locally, and inspect variable distributions, categorical counts, relationships, and the report's automatic warnings. This is different from manually calling Sweetviz and saying that an AI agent did the analysis: the trace records the actual assistant tool call and tool response. It is also different from claiming that the report automatically solves the whole preparation task. A report cannot determine whether a feature will be known at prediction time, choose an appropriate host split, or prove a causal interpretation. Those decisions are documented separately.
+
+04:20 — Repeat the journey for climate
+Artifact: outputs/agent/climate/step_1_trace.json
+
+Repeat the same requests on the pre-2016 climate period. This is a useful contrast with Airbnb because an apparently complete numeric table can still have quality problems. The pre-2016 input contains no pressure violations under our declared bounds. The pressure errors in the later calendar are outside the agent input, so failing to mention them is not a missed finding. Instead, review its unsupported statement that the data is evenly distributed with no outliers. This is why automated EDA should be followed by measurement-aware review. The original answer stays unedited so that mistakes, omissions, and overly confident statements remain visible to the grader.
+
+05:03 — Verify, document, and reproduce
+Artifact: docs/AGENT_REVIEW.md
+
+The review document separates verified observations from limitations and any unsupported claims. The deterministic verification table is not presented as agent output. The actual run metadata, prompts, and tool messages establish what the agent did. The setup guide supports a fresh local inference run; the default notebook path supports inspection without downloading a one-gigabyte model. This makes the submission gradeable without hiding the distinction between replay and regeneration. The agent accelerates the first exploratory pass, but physical measurement validity, forecast leakage, model evaluation, and causal claims still need explicit judgment. End by showing the README links to the notebooks, evidence, walkthroughs, and final publication URLs.

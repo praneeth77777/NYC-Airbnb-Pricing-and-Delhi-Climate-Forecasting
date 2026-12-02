@@ -1,0 +1,8 @@
+dataset,check,value
+airbnb,training rows,29466.0
+airbnb,missing reviews_per_month,6202.0
+airbnb,median asking price USD,105.0
+climate,pre-2016 rows,1095.0
+climate,explicit missing cells,0.0
+climate,pressure outside 870–1085 hPa,0.0
+climate,maximum raw pressure,1023.0

@@ -1,0 +1,23 @@
+{
+  "status": "executed",
+  "returned_features": [
+    "room_type_Private room",
+    "room_type_Shared room",
+    "room_type_Entire home/apt",
+    "neighbourhood_group_Manhattan",
+    "neighbourhood_Tribeca",
+    "longitude",
+    "neighbourhood_Upper West Side",
+    "neighbourhood_Midtown",
+    "neighbourhood_Hell's Kitchen",
+    "neighbourhood_infrequent_sklearn",
+    "neighbourhood_Bushwick",
+    "neighbourhood_group_Queens",
+    "neighbourhood_Financial District",
+    "neighbourhood_group_Bronx",
+    "neighbourhood_SoHo",
+    "neighbourhood_group_Brooklyn",
+    "neighbourhood_West Village"
+  ],
+  "model_class": "CatBoostRegressor"
+}

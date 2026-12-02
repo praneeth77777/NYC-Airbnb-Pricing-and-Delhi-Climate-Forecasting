@@ -1,0 +1,6 @@
+,dtype,missing,missing_pct,unique
+date,object,0,0.0,1462
+meantemp,float64,0,0.0,617
+humidity,float64,0,0.0,897
+wind_speed,float64,0,0.0,730
+meanpressure,float64,0,0.0,626
